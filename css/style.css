@@ -1,0 +1,297 @@
+/* Global Reset & Base Styles */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc;
+    color: #334155;
+    min-height: 100vh;
+}
+
+/* Typography Helpers */
+.tracking-wide {
+    letter-spacing: 0.05em;
+}
+.cursor-pointer {
+    cursor: pointer;
+}
+
+/* Background Gradients */
+.bg-light-blue {
+    background-color: #f8fafc;
+    position: relative;
+    z-index: 0;
+}
+
+.bg-light-blue::before {
+    content: '';
+    position: fixed;
+    top: -10rem;
+    right: -10rem;
+    width: 30rem;
+    height: 30rem;
+    background-color: rgba(219, 234, 254, 0.4);
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+}
+
+.bg-light-blue::after {
+    content: '';
+    position: fixed;
+    bottom: -10rem;
+    left: -10rem;
+    width: 24rem;
+    height: 24rem;
+    background-color: rgba(237, 233, 254, 0.5);
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+}
+
+/* Gradients */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+}
+.bg-gradient-blue {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+}
+.bg-gradient-orange {
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+}
+.bg-gradient-red {
+    background: linear-gradient(135deg, #f43f5e, #e11d48);
+}
+
+/* Header & Glassmorphism */
+.glass-header {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+    z-index: 40;
+}
+
+.logo-icon {
+    width: 44px;
+    height: 44px;
+}
+.header-icon-btn {
+    width: 40px;
+    height: 40px;
+    background-color: transparent;
+    transition: all 0.2s;
+}
+.header-icon-btn:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+.header-avatar {
+    width: 40px;
+    height: 40px;
+}
+
+/* Stats Cards */
+.stat-card {
+    transition: all 0.3s ease;
+    border: 1px solid #f8fafc;
+}
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025) !important;
+}
+.stat-icon {
+    width: 48px;
+    height: 48px;
+}
+
+/* Form Controls */
+.search-box input {
+    background-color: #ffffff;
+    transition: all 0.2s ease;
+}
+.search-box input:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
+    border-color: #7c3aed !important;
+}
+.focus-ring-primary:focus {
+    box-shadow: 0 0 0 0.25rem rgba(124, 58, 237, 0.25);
+    border-color: #7c3aed;
+    background-color: #ffffff !important;
+}
+.custom-checkbox .form-check-input {
+    width: 1.25em;
+    height: 1.25em;
+    cursor: pointer;
+}
+.custom-checkbox .form-check-input:checked {
+    background-color: #7c3aed;
+    border-color: #7c3aed;
+}
+.custom-checkbox .form-check-input.check-danger:checked {
+    background-color: #e11d48;
+    border-color: #e11d48;
+}
+
+/* Contact Cards */
+.contact-card {
+    transition: all 0.3s ease;
+    border: 1px solid #f1f5f9;
+}
+.contact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01) !important;
+    border-color: #e2e8f0;
+}
+
+.contact-avatar {
+    width: 56px;
+    height: 56px;
+    font-size: 1.25rem;
+}
+
+.action-btn {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+.action-btn.tel-btn {
+    background-color: #f0fdf4;
+    color: #16a34a;
+}
+.action-btn.tel-btn:hover {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+.action-btn.mail-btn {
+    background-color: #eff6ff;
+    color: #2563eb;
+}
+.action-btn.mail-btn:hover {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+.action-btn.edit-btn {
+    background-color: #f8fafc;
+    color: #64748b;
+}
+.action-btn.edit-btn:hover {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+.action-btn.delete-btn {
+    background-color: #fef2f2;
+    color: #dc2626;
+}
+.action-btn.delete-btn:hover {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+.favorite-btn, .emergency-btn {
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.favorite-btn:hover, .emergency-btn:hover {
+    transform: scale(1.15);
+}
+
+/* Sidebar Panels */
+.sticky-sidebar {
+    position: sticky;
+    top: 6rem;
+}
+.panel-body {
+    max-height: 320px;
+    overflow-y: auto;
+}
+.panel-body::-webkit-scrollbar {
+    width: 4px;
+}
+.panel-body::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 4px;
+}
+
+/* Sidebar Item */
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+.sidebar-item:last-child {
+    border-bottom: none;
+}
+.sidebar-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+.sidebar-info p {
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* Custom Modal */
+.custom-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1050;
+    display: none; /* Hidden by default */
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.custom-modal-overlay.show {
+    display: flex;
+    opacity: 1;
+}
+
+.custom-modal {
+    width: 100%;
+    max-width: 500px;
+    margin: 1rem;
+    transform: scale(0.95);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.custom-modal-overlay.show .custom-modal {
+    transform: scale(1);
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    border: none;
+    transition: all 0.2s;
+}
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+/* Badges */
+.badge-favorite {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+.badge-emergency {
+    background-color: #ffe4e6;
+    color: #e11d48;
+}
